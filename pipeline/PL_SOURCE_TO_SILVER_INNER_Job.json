@@ -385,7 +385,20 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"jobId": "1117391048465386",
+					"jobParameters": {
+						"source_system": "@activity('Read Table Details').output.firstRow.source_system",
+						"table_name": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+						"landing_timestamp": "@variables('start_time')",
+						"source_file_format": "@coalesce(activity('Read Table Details').output.firstRow.source_file_format,'')"
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "LS_AzureDatabricks",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
