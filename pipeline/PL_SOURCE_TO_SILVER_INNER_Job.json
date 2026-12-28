@@ -389,18 +389,63 @@
 				"typeProperties": {
 					"jobId": "1117391048465386",
 					"jobParameters": {
-						"source_system": "@activity('Read Table Details').output.firstRow.source_system",
-						"bronze_table_name": "@activity('Read Table Details').output.firstRow.bronze_table_name",
-						"landing_timestamp": "@variables('start_time')",
-						"source_file_format": "@coalesce(activity('Read Table Details').output.firstRow.source_file_format,'')",
-						"merge_keys": "@coalesce(activity('Read Table Details').output.firstRow.merge_keys,'')",
-						"load_type": "@activity('Read Table Details').output.firstRow.load_type",
-						"silver_table_name": "@activity('Read Table Details').output.firstRow.bronze_table_name"
+						"source_system": {
+							"value": "@activity('Read Table Details').output.firstRow.source_system",
+							"type": "Expression"
+						},
+						"bronze_table_name": {
+							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						},
+						"landing_timestamp": {
+							"value": "@variables('start_time')",
+							"type": "Expression"
+						},
+						"source_file_format": {
+							"value": "@coalesce(activity('Read Table Details').output.firstRow.source_file_format,'')",
+							"type": "Expression"
+						},
+						"merge_keys": {
+							"value": "@coalesce(activity('Read Table Details').output.firstRow.merge_keys,'')",
+							"type": "Expression"
+						},
+						"load_type": {
+							"value": "@activity('Read Table Details').output.firstRow.load_type",
+							"type": "Expression"
+						},
+						"silver_table_name": {
+							"value": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+							"type": "Expression"
+						}
 					}
 				},
 				"linkedServiceName": {
 					"referenceName": "LS_AzureDatabricks",
 					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Job1",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "job output",
+					"value": {
+						"value": "@string(activity('Job1').output.runOutput)",
+						"type": "Expression"
+					}
 				}
 			}
 		],
@@ -419,6 +464,12 @@
 				"type": "String"
 			},
 			"watermark_value": {
+				"type": "String"
+			},
+			"job_output": {
+				"type": "Array"
+			},
+			"job output": {
 				"type": "String"
 			}
 		},
