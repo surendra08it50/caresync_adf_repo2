@@ -76,7 +76,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "update ctrl.audit_log\nset status='SUCCESS', end_time=SYSDATETIME(),\nrecords_written=@{activity('Job1').output.runOutput}\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}'\nand\ntable_id=@{pipeline().parameters.table_id}",
+								"value": "update ctrl.audit_log\nset status='SUCCESS', end_time=SYSDATETIME()\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}'\nand\ntable_id=@{pipeline().parameters.table_id}",
 								"type": "Expression"
 							}
 						}
