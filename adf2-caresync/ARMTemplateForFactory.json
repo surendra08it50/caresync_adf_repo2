@@ -706,7 +706,7 @@
 									"typeProperties": {
 										"variableName": "watermark_value",
 										"value": {
-											"value": "@activity('Read Watermark').output.firstRow.watermark_value",
+											"value": "@replace(activity('Read Watermark').output.firstRow.watermark_value, 'Z', '')",
 											"type": "Expression"
 										}
 									}
