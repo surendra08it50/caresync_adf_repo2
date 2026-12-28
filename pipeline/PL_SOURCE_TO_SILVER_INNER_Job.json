@@ -220,7 +220,7 @@
 					{
 						"activity": "check load type",
 						"dependencyConditions": [
-							"Skipped"
+							"Succeeded"
 						]
 					}
 				],
