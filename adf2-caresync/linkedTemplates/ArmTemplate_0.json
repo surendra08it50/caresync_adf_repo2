@@ -844,7 +844,7 @@
 								{
 									"type": "Query",
 									"text": {
-										"value": "update ctrl.audit_log\nset status='SUCCESS', end_time=SYSDATETIME(),\nrecords_written=@{activity('Job1').output.runOutput}\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}'\nand\ntable_id=@{pipeline().parameters.table_id}",
+										"value": "update ctrl.audit_log\nset status='SUCCESS', end_time=SYSDATETIME()\nwhere adf_run_id='@{pipeline().parameters.adf_run_id}'\nand\ntable_id=@{pipeline().parameters.table_id}",
 										"type": "Expression"
 									}
 								}
@@ -872,7 +872,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@not(equals(activity('Read Table Details').output.firstRow.load_type, 'FULL' ))",
+								"value": "@not(equals(toUpper(trim(string(coalesce(activity('Read Table Details').output.firstRow.load_type, '')))), 'FULL'))",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -989,7 +989,7 @@
 							{
 								"activity": "check load type",
 								"dependencyConditions": [
-									"Skipped"
+									"Succeeded"
 								]
 							}
 						],
@@ -1192,30 +1192,6 @@
 						"linkedServiceName": {
 							"referenceName": "LS_AzureDatabricks",
 							"type": "LinkedServiceReference"
-						}
-					},
-					{
-						"name": "Set variable1",
-						"type": "SetVariable",
-						"dependsOn": [
-							{
-								"activity": "Job1",
-								"dependencyConditions": [
-									"Completed"
-								]
-							}
-						],
-						"policy": {
-							"secureOutput": false,
-							"secureInput": false
-						},
-						"userProperties": [],
-						"typeProperties": {
-							"variableName": "job output",
-							"value": {
-								"value": "@string(activity('Job1').output.runOutput)",
-								"type": "Expression"
-							}
 						}
 					}
 				],
