@@ -390,11 +390,12 @@
 					"jobId": "1117391048465386",
 					"jobParameters": {
 						"source_system": "@activity('Read Table Details').output.firstRow.source_system",
-						"table_name": "@activity('Read Table Details').output.firstRow.bronze_table_name",
+						"bronze_table_name": "@activity('Read Table Details').output.firstRow.bronze_table_name",
 						"landing_timestamp": "@variables('start_time')",
 						"source_file_format": "@coalesce(activity('Read Table Details').output.firstRow.source_file_format,'')",
 						"merge_keys": "@coalesce(activity('Read Table Details').output.firstRow.merge_keys,'')",
-						"load_type": "@activity('Read Table Details').output.firstRow.load_type"
+						"load_type": "@activity('Read Table Details').output.firstRow.load_type",
+						"silver_table_name": "@activity('Read Table Details').output.firstRow.bronze_table_name"
 					}
 				},
 				"linkedServiceName": {
